@@ -92,10 +92,10 @@
    DBs/Services/Apps · Sec/Mon · STORaaS/BKaaS · Internal systems · Core (repo & storage) · Core (general) · FLB/Share */
 const PRODUCT = "IT Disaster Recovery";
 
-const WEEKS = ["W44", "W45", "W46", "W47"];
+const WEEKS = ["W45", "W46", "W47", "W48"];
 const COLORS = {Open:"#d6443c",Resolved:"#e0a106",Closed:"#1f9d57"};
-const bugStageReleased = {"Open": [8, 8, 15, 19], "Resolved": [11, 11, 14, 7], "Closed": [66, 66, 60, 66]};
-const bugStageFeature  = {"Open": [78, 84, 82, 59], "Resolved": [10, 12, 16, 13], "Closed": [141, 148, 154, 186]};
+const bugStageReleased = {"Open": [8, 15, 19, 19], "Resolved": [11, 14, 7, 6], "Closed": [66, 60, 66, 67]};
+const bugStageFeature  = {"Open": [84, 82, 59, 35], "Resolved": [12, 16, 13, 6], "Closed": [148, 154, 186, 220]};
 
 /* Priority: P1 = blocks users / some test cases · P2 = critical · P3 = mostly UI */
 const PRIO = { P1:{label:"Blocks users",rank:1}, P2:{label:"Critical",rank:2}, P3:{label:"Mostly UI",rank:3}, P4:{label:"Minor",rank:4}, P5:{label:"Trivial",rank:5} };
@@ -104,16 +104,76 @@ const PRIO = { P1:{label:"Blocks users",rank:1}, P2:{label:"Critical",rank:2}, P
    [key, summary, priority, type(regression|feature), status, ageDays, linkedSupportTickets, weight, severity, assignee] */
 const BUGS = [
   [
+    "NJM-222617",
+    "[RestoreToEC2] [UI] Wizard - Filter dialog (Instance type, Disk and Network steps) - Apply button is enabled when no field is filled",
+    "P3",
+    "feature",
+    "In Progress",
+    2,
+    3,
+    100,
+    "P3",
+    "Phu Nguyen"
+  ],
+  [
+    "NJM-221950",
+    "Edit shows an empty Username when the saved credential is not among the first 100 in the list",
+    "P3",
+    "feature",
+    "Open",
+    3,
+    2,
+    100,
+    "P3",
+    "Phu Nguyen"
+  ],
+  [
+    "NJM-219617",
+    "[Site Recovery] Run Script action - no spec for supported script types; is a path to an .exe allowed?",
+    "P3",
+    "feature",
+    "Open",
+    3,
+    1,
+    100,
+    "P3",
+    "Vu Thanh Hung"
+  ],
+  [
+    "NJM-218585",
+    "[RestoreToEC2] Recovery job fails - AWS rejects the image import (Unknown OS / Missing OS files)",
+    "P1",
+    "feature",
+    "Open",
+    4,
+    1,
+    100,
+    "P1",
+    "Cuong Ngo"
+  ],
+  [
+    "NJM-218466",
+    "[RestoreToEC2] Alarm joex41 says \"Maximum limit of instances\", but the AWS limit reached is the vCPU limit of the instance family",
+    "P3",
+    "feature",
+    "Open",
+    4,
+    1,
+    100,
+    "P3",
+    "Cuong Ngo"
+  ],
+  [
     "NJM-217897",
     "[Site Recovery] Recover VMware VMs action - pre/post job script .ps1 / .psd1 / .psm1 is not run on a Windows Director (CreateProcess error=193); the plan run succeeds",
     "P2",
     "feature",
     "Open",
-    2,
-    4,
+    9,
+    5,
     100,
     "P3",
-    "Hill Pham"
+    "Khiem Cao"
   ],
   [
     "NJM-217731",
@@ -121,23 +181,11 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    2,
+    9,
     0,
     100,
     "P3",
-    "Hill Pham"
-  ],
-  [
-    "NJM-217706",
-    "[Site Recovery] Recover Hyper-V VMs action - recovery fails when <VM>-recovered already exists",
-    "P1",
-    "feature",
-    "Open",
-    2,
-    0,
-    100,
-    "P2",
-    "Andy Du"
+    "Cuong Ngo"
   ],
   [
     "NJM-217694",
@@ -145,11 +193,11 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    2,
+    9,
     0,
     100,
     "P3",
-    "Hill Pham"
+    "Cuong Ngo"
   ],
   [
     "NJM-216299",
@@ -157,23 +205,11 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    3,
     10,
+    11,
     100,
     "P3",
-    "Hill Pham"
-  ],
-  [
-    "NJM-216251",
-    "[Site Recovery] Recover VMware VMs action and Full Recovery wizard - Advanced setup: unable to skip a hard disk, the \"Skip this disk\" option is missing in the Disks combobox",
-    "P2",
-    "feature",
-    "Open",
-    3,
-    3,
-    100,
-    "P2",
-    "Vu Thanh Hung"
+    "Cuong Ngo"
   ],
   [
     "NJM-215584",
@@ -181,7 +217,7 @@ const BUGS = [
     "P2",
     "regression",
     "Open",
-    4,
+    11,
     2,
     100,
     "P2",
@@ -193,7 +229,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    5,
+    12,
     0,
     100,
     "P3",
@@ -205,7 +241,7 @@ const BUGS = [
     "P4",
     "regression",
     "Open",
-    5,
+    12,
     0,
     100,
     "P4",
@@ -217,7 +253,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    5,
+    12,
     0,
     100,
     "P3",
@@ -229,7 +265,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    6,
+    13,
     2,
     100,
     "P3",
@@ -241,20 +277,8 @@ const BUGS = [
     "P2",
     "regression",
     "Open",
-    6,
+    13,
     8,
-    100,
-    "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-214586",
-    "[Recovery to EC2] Recovery job fails at the end of the data copy with \"Using an encrypted snapshot (snap-...) as input is not supported\" when EBS encryption by default is enabled in the target region",
-    "P2",
-    "feature",
-    "Open",
-    6,
-    2,
     100,
     "P2",
     "Cuong Ngo"
@@ -265,32 +289,8 @@ const BUGS = [
     "P1",
     "feature",
     "Reopened",
-    10,
+    17,
     7,
-    100,
-    "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-213838",
-    "[Restore to EC2] [UI/UX] Instance type dropdown - no search bar, the list holds 850+ instance types",
-    "P3",
-    "feature",
-    "In Progress",
-    10,
-    1,
-    100,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-213795",
-    "[Restore to EC2] \"Provided by Amazon AWS\" OS license can be selected for a Linux VM and the recovery job is saved and runs with it",
-    "P2",
-    "feature",
-    "In Progress",
-    11,
-    3,
     100,
     "P2",
     "Cuong Ngo"
@@ -301,7 +301,7 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    16,
+    23,
     3,
     100,
     "P2",
@@ -313,7 +313,7 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    17,
+    24,
     2,
     100,
     "P2",
@@ -325,7 +325,7 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    17,
+    24,
     3,
     100,
     "P3",
@@ -337,7 +337,7 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    17,
+    24,
     2,
     100,
     "P2",
@@ -349,7 +349,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    19,
+    26,
     1,
     100,
     "P3",
@@ -361,7 +361,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    19,
+    26,
     1,
     100,
     "P3",
@@ -373,44 +373,8 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    19,
-    2,
-    100,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-209790",
-    "[RestoreToEC2] [UI] Destination step - elements on the same page use different styles (some old, some new), Amazon EC2 is worse",
-    "P3",
-    "feature",
-    "In Progress",
-    20,
-    0,
-    100,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-209508",
-    "[RestoreToEC2] [UI] Network step - disabled Subnet and Security group show \"Select target subnet\" / \"Select security group\" instead of placeholder \"N/A\"",
-    "P3",
-    "feature",
-    "In Progress",
-    24,
-    4,
-    100,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-209493",
-    "[RestoreToEC2] [UI] Network step - Bulk action > Public IP: dropdown has only \"Do not assign\", \"Assign\" option is missing",
-    "P2",
-    "feature",
-    "In Progress",
-    24,
-    2,
+    26,
+    3,
     100,
     "P3",
     "Vu Luu (DEV)"
@@ -421,8 +385,8 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    25,
-    7,
+    32,
+    9,
     100,
     "P3",
     "Cuong Ngo"
@@ -433,7 +397,7 @@ const BUGS = [
     "P2",
     "feature",
     "In Progress",
-    25,
+    32,
     5,
     100,
     "P3",
@@ -445,8 +409,8 @@ const BUGS = [
     "P2",
     "feature",
     "In Progress",
-    26,
-    4,
+    33,
+    5,
     100,
     "P3",
     "Vu Luu (DEV)"
@@ -457,7 +421,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    27,
+    34,
     3,
     100,
     "P3",
@@ -469,7 +433,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    30,
+    37,
     0,
     100,
     "P3",
@@ -481,7 +445,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    31,
+    38,
     3,
     100,
     "P3",
@@ -493,8 +457,8 @@ const BUGS = [
     "P2",
     "feature",
     "In Progress",
-    32,
-    1,
+    39,
+    2,
     60,
     "P3",
     "Vu Luu (DEV)"
@@ -505,7 +469,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    33,
+    40,
     1,
     28,
     "P3",
@@ -517,7 +481,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    33,
+    40,
     3,
     50,
     "P3",
@@ -529,7 +493,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    46,
+    53,
     5,
     78,
     "P3",
@@ -541,7 +505,7 @@ const BUGS = [
     "P3",
     "feature",
     "Reopened",
-    46,
+    53,
     1,
     50,
     "P3",
@@ -553,7 +517,7 @@ const BUGS = [
     "P3",
     "feature",
     "Reopened",
-    46,
+    53,
     1,
     50,
     "P3",
@@ -565,7 +529,7 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    51,
+    58,
     1,
     21,
     "P3",
@@ -577,7 +541,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    66,
+    73,
     0,
     35,
     "P3",
@@ -589,7 +553,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    90,
+    97,
     1,
     100,
     "P3",
@@ -601,7 +565,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    156,
+    163,
     2,
     89,
     "P3",
@@ -613,7 +577,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    157,
+    164,
     2,
     73,
     "P4",
@@ -625,7 +589,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    159,
+    166,
     2,
     71,
     "P3",
@@ -637,7 +601,7 @@ const BUGS = [
     "P4",
     "regression",
     "Open",
-    159,
+    166,
     1,
     60,
     "P4",
@@ -649,7 +613,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    159,
+    166,
     3,
     30,
     "P3",
@@ -661,7 +625,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    163,
+    170,
     3,
     95,
     "P3",
@@ -673,47 +637,11 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    166,
+    173,
     1,
     60,
     "P4",
     "Cuong Ngo"
-  ],
-  [
-    "NJM-176605",
-    "[RestoreToEC2] UI - Wizard - Remove a BO from wizard but its network adapters are exists on Step 5",
-    "P2",
-    "feature",
-    "In Progress",
-    172,
-    1,
-    85,
-    "P2",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-176124",
-    "[RestoreToEC2] Recovery from Tape failed - VM is disappeared in wizard if initiate the wizard from Backup copy to Tape job",
-    "P2",
-    "feature",
-    "Open",
-    174,
-    2,
-    138,
-    "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-173486",
-    "[RestoreToEC2] Full recovery job has failed with UnknownHostException.",
-    "P2",
-    "feature",
-    "Open",
-    186,
-    7,
-    139,
-    "P2",
-    "Thuy Nguyen"
   ],
   [
     "NJM-166899",
@@ -721,7 +649,7 @@ const BUGS = [
     "P2",
     "feature",
     "Reopened",
-    242,
+    249,
     5,
     144,
     "P2",
@@ -733,155 +661,11 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    263,
+    270,
     2,
     112,
     "P1",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-163752",
-    "[RestoreToEC2] Step 5 - Network - Search does not work.",
-    "P2",
-    "feature",
-    "In Progress",
-    272,
-    1,
-    89,
-    "P2",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-163052",
-    "[RestoreToEC2] UI - Wizard - Selected all check box is checked but all row is unselected if the region is changed in Destination step",
-    "P3",
-    "feature",
-    "In Progress",
-    284,
-    1,
-    60,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-163048",
-    "[RestoreToEC2] UI - Wizard - Dropdown selection behavior is incorrect",
-    "P2",
-    "feature",
-    "In Progress",
-    284,
-    1,
-    90,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-163047",
-    "[RestoreToEC2] UI - Wizard - Security group - Mousover text with multiple choices - Should have a space after a comma; Text is too far away to the check box; check box alignment",
-    "P3",
-    "feature",
-    "In Progress",
-    284,
-    1,
-    53,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-163046",
-    "[RestoreToEC2] UI - Wizard - The text truncation (the ellipsis) is positioned too close to the dropdown arrow icon",
-    "P3",
-    "feature",
-    "In Progress",
-    284,
-    2,
-    54,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-163038",
-    "[RestoreToEC2] UI - Wizard - Mouseover text should not be displayed in case the field is enabled",
-    "P3",
-    "feature",
-    "In Progress",
-    284,
-    1,
-    46,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-163011",
-    "[RestoreToEC2] Network step. Bulk button: In case the network is not specified, and the mouseover text is displayed incorrectly.",
-    "P3",
-    "feature",
-    "In Progress",
-    284,
-    2,
-    47,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-162872",
-    "[Restore2EC2] Wizard - Disk step - Column name \"Virtual disks\"",
-    "P3",
-    "feature",
-    "In Progress",
-    286,
-    1,
-    49,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-162866",
-    "[RestoreToEC2] UI - Wizard - Disk step - VM name missing VM icon, wrong text & arrow color",
-    "P2",
-    "feature",
-    "In Progress",
-    286,
-    1,
-    86,
-    "P2",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-162828",
-    "[RestoreToEC2] Wizard - Sorting does not work correctly for columns: disk type, network,subnet",
-    "P3",
-    "feature",
-    "In Progress",
-    289,
-    4,
-    61,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-162822",
-    "[RestoreToEC2] UI - Wizard - N/A is not disabled; Text column alignment; Mouseover text",
-    "P3",
-    "feature",
-    "In Progress",
-    289,
-    1,
-    50,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-162786",
-    "[RestoreToEC2] Wizard - Step 4 - Disk - Filter does not work",
-    "P3",
-    "feature",
-    "In Progress",
-    289,
-    7,
-    63,
-    "P2",
-    "Vu Luu (DEV)"
+    "Phu Nguyen"
   ],
   [
     "NJM-121855",
@@ -889,10 +673,22 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    753,
+    760,
     3,
     93,
     "P3",
+    "Cuong Ngo"
+  ],
+  [
+    "NJM-114710",
+    "[RestoreToEC2] Recovery to disabled region fails.",
+    "P2",
+    "feature",
+    "Reopened",
+    837,
+    5,
+    117,
+    "P2",
     "Cuong Ngo"
   ],
   [
@@ -901,33 +697,9 @@ const BUGS = [
     "P2",
     "feature",
     "Reopened",
-    839,
+    846,
     2,
     109,
-    "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-113910",
-    "[RestoreToEC2] Recovery job is still running for disabled region.",
-    "P2",
-    "feature",
-    "Reopened",
-    839,
-    1,
-    110,
-    "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-113781",
-    "[RestoreToEC2] Recovery job fails for VM with EFI supported boot mode and selected instance type that support only BIOS boot mode.",
-    "P2",
-    "feature",
-    "Reopened",
-    842,
-    1,
-    120,
     "P2",
     "Cuong Ngo"
   ],
@@ -937,47 +709,11 @@ const BUGS = [
     "P1",
     "feature",
     "Reopened",
-    846,
+    853,
     5,
     154,
     "P2",
     "Joyce Nguyen"
-  ],
-  [
-    "NJM-113150",
-    "[RestoreToEC2] Recovery job fails for VM with volume of FAT32 file system.",
-    "P2",
-    "feature",
-    "Reopened",
-    851,
-    2,
-    132,
-    "P2",
-    "Andy Du"
-  ],
-  [
-    "NJM-113147",
-    "[RestoreToEC2] Recovery job fails for VM with volume of btrfs file system.",
-    "P2",
-    "feature",
-    "Reopened",
-    851,
-    1,
-    133,
-    "P2",
-    "Vu Thanh Hung"
-  ],
-  [
-    "NJM-109962",
-    "[RestoreToEC2] Recovery job fails for VM with two network addapters.",
-    "P2",
-    "feature",
-    "Open",
-    895,
-    0,
-    127,
-    "P2",
-    "Cuong Ngo"
   ],
   [
     "NJM-101599",
@@ -985,35 +721,11 @@ const BUGS = [
     "P2",
     "feature",
     "Reopened",
-    1006,
+    1014,
     6,
     105,
     "P2",
     "Vu Thanh Hung"
-  ],
-  [
-    "NJM-101551",
-    "[RestoreToEC2] \"The transporter could not access the content of one or more temporary EBS volumes.\" error is displayed when run a VMware to EC2 recovery job",
-    "P2",
-    "feature",
-    "Reopened",
-    1007,
-    3,
-    106,
-    "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-100413",
-    "[RestoreToEC2] Recovery wizard displays duplicated networks when the source VM has multiple network adapters",
-    "P2",
-    "feature",
-    "In Progress",
-    1027,
-    1,
-    91,
-    "P2",
-    "Vu Luu (DEV)"
   ],
   [
     "NJM-99834",
@@ -1021,11 +733,11 @@ const BUGS = [
     "P1",
     "feature",
     "Reopened",
-    1034,
+    1041,
     1,
     100,
     "P1",
-    "Ho Dac Trung Kien"
+    "Joyce Nguyen"
   ],
   [
     "NJM-99195",
@@ -1033,8 +745,8 @@ const BUGS = [
     "P2",
     "feature",
     "Reopened",
-    1045,
-    2,
+    1052,
+    3,
     102,
     "P2",
     "Joyce Nguyen"
@@ -1127,11 +839,11 @@ function renderBug(product){
   </div>
 
     <div class="kpis">
-    ${kpi("Open bugs","78","","▼ 19 vs last week","down",true)}
-    ${kpi("Open P1","4","","▲ 2 vs last week","up",true)}
-    ${kpi("Open P2","34","","▼ 20 vs last week","down",true)}
-    ${kpi("New","13","","▼ 3 vs last week","down")}
-    ${kpi("Resolved","36","","▲ 16 vs last week","down")}
+    ${kpi("Open bugs","54","","▼ 24 vs last week","down",true)}
+    ${kpi("Open P1","4","","","flat",true)}
+    ${kpi("Open P2","18","","▼ 16 vs last week","down",true)}
+    ${kpi("New","5","","▼ 8 vs last week","down")}
+    ${kpi("Resolved","28","","▼ 8 vs last week","up")}
   </div>
 
   <h2 class="sec">Bugs by stage over time — last 4 weeks</h2>
@@ -1179,7 +891,7 @@ function renderBug(product){
 
 function render(){
   $("#ttl").textContent=`Bug Report — ${PRODUCT}`;
-  $("#meta").textContent=`Reporting week W47 (16 Nov–22 Nov 2026) · assignee: all · live data`;
+  $("#meta").textContent=`Reporting week W48 (23 Nov–29 Nov 2026) · assignee: all · live data`;
   $("#content").innerHTML=renderBug(PRODUCT);
   document.querySelectorAll("#bugTabs button").forEach(b=>b.onclick=()=>{bugFilter=b.dataset.f; currentPage=1; render();});
   document.querySelectorAll("#bugTable th").forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(!k) return; if(sortKey===k){sortDir*=-1;}else{sortKey=k;sortDir=(k==='weight'||k==='age'||k==='linked')?-1:1;} currentPage=1; render();});
