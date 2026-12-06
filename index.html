@@ -92,10 +92,10 @@
    DBs/Services/Apps · Sec/Mon · STORaaS/BKaaS · Internal systems · Core (repo & storage) · Core (general) · FLB/Share */
 const PRODUCT = "IT Disaster Recovery";
 
-const WEEKS = ["W45", "W46", "W47", "W48"];
+const WEEKS = ["W46", "W47", "W48", "W49"];
 const COLORS = {Open:"#d6443c",Resolved:"#e0a106",Closed:"#1f9d57"};
-const bugStageReleased = {"Open": [8, 15, 19, 19], "Resolved": [11, 14, 7, 6], "Closed": [66, 60, 66, 67]};
-const bugStageFeature  = {"Open": [84, 82, 59, 35], "Resolved": [12, 16, 13, 6], "Closed": [148, 154, 186, 220]};
+const bugStageReleased = {"Open": [15, 19, 19, 11], "Resolved": [14, 7, 6, 14], "Closed": [60, 66, 67, 67]};
+const bugStageFeature  = {"Open": [82, 59, 35, 38], "Resolved": [16, 13, 6, 9], "Closed": [154, 186, 220, 229]};
 
 /* Priority: P1 = blocks users / some test cases · P2 = critical · P3 = mostly UI */
 const PRIO = { P1:{label:"Blocks users",rank:1}, P2:{label:"Critical",rank:2}, P3:{label:"Mostly UI",rank:3}, P4:{label:"Minor",rank:4}, P5:{label:"Trivial",rank:5} };
@@ -104,28 +104,172 @@ const PRIO = { P1:{label:"Blocks users",rank:1}, P2:{label:"Critical",rank:2}, P
    [key, summary, priority, type(regression|feature), status, ageDays, linkedSupportTickets, weight, severity, assignee] */
 const BUGS = [
   [
-    "NJM-222617",
-    "[RestoreToEC2] [UI] Wizard - Filter dialog (Instance type, Disk and Network steps) - Apply button is enabled when no field is filled",
+    "NJM-239367",
+    "[RestoreToEC2] [UI] Wizard - Destination step - Cancel in the \"Change AWS region?\" / \"Change AWS account?\" dialog does not cancel: the change is applied and Disk and Network steps are reset",
+    "P2",
+    "feature",
+    "Open",
+    2,
+    0,
+    100,
+    "P2",
+    "Hill Pham"
+  ],
+  [
+    "NJM-239331",
+    "[RestoreToEC2] [UI] Wizard - Disk step - Virtual disks column order is not by the disk number: Hard disk 10 to 17 are listed before Hard disk 2",
     "P3",
     "feature",
-    "In Progress",
+    "Open",
     2,
-    3,
+    0,
     100,
     "P3",
     "Phu Nguyen"
   ],
   [
-    "NJM-221950",
-    "Edit shows an empty Username when the saved credential is not among the first 100 in the list",
+    "NJM-239318",
+    "[RestoreToEC2] [UI/UX] Wizard - table steps (Instance type, Disk, Network) - two vertical scrollbars (page and table), Next/Cancel footer is below the visible area",
+    "P2",
+    "feature",
+    "Open",
+    2,
+    1,
+    100,
+    "P3",
+    "Takaz Cao"
+  ],
+  [
+    "NJM-239209",
+    "[RestoreToEC2] [UI] Wizard - Steps 3, 4, 5 - \"N of N selected\" and bulk change count not updated after backup objects are removed on the Backups step",
     "P3",
     "feature",
     "Open",
-    3,
+    2,
+    0,
+    100,
+    "P3",
+    "Hill Pham"
+  ],
+  [
+    "NJM-239140",
+    "[RestoreToEC2] [UI] Wizard - Instance type step - Memory (GB) column shows TB for large instance types (r6a.48xlarge: 1.50 TB)",
+    "P3",
+    "feature",
+    "Open",
+    2,
+    0,
+    100,
+    "P3",
+    "Hill Pham"
+  ],
+  [
+    "NJM-239134",
+    "[RestoreToEC2] [UI] Wizard - Instance type step - Bulk action > Instance access: Spec contradicts itself on the default (selected \"Without keypair\" vs default text)",
+    "P2",
+    "feature",
+    "Open",
+    2,
+    1,
+    100,
+    "P3",
+    "Hill Pham"
+  ],
+  [
+    "NJM-239097",
+    "[RestoreToEC2] [UI] Wizard - Instance type step - Instance access column text does not match the Spec (\"Proceed without key pair\" vs \"Without keypair\")",
+    "P2",
+    "feature",
+    "Open",
+    2,
+    1,
+    100,
+    "P3",
+    "Hill Pham"
+  ],
+  [
+    "NJM-239076",
+    "[RestoreToEC2] [UI] Wizard - Network step - Public IP can be changed while no Network is selected",
+    "P2",
+    "feature",
+    "Open",
+    2,
+    0,
+    100,
+    "P3",
+    "Hill Pham"
+  ],
+  [
+    "NJM-238633",
+    "[RestoreToEC2] [UI] Wizard - table columns do not fit the screen by default: Disk step resizes, Instance type and Network steps do not",
+    "P3",
+    "feature",
+    "Open",
+    2,
     2,
     100,
     "P3",
-    "Phu Nguyen"
+    "Hill Pham"
+  ],
+  [
+    "NJM-237621",
+    "[RestoreToEC2] Job fails with error188 \"Invalid argument\" when a disk of a VM without OS is set to Do not restore",
+    "P2",
+    "feature",
+    "Open",
+    3,
+    0,
+    100,
+    "P3",
+    "Hill Pham"
+  ],
+  [
+    "NJM-233799",
+    "[RestoreToEC2] Recovery of a Windows VM with 16 data disks (2 volumes on each disk) fails at the AMI import with \"SERVER_ERROR : injection : AWS initiated task cancellation\" in most runs",
+    "P2",
+    "feature",
+    "Open",
+    4,
+    2,
+    100,
+    "P2",
+    "Hill Pham"
+  ],
+  [
+    "NJM-232262",
+    "[RestoreToEC2] Instance type not offered in the selected AWS region is selectable in the wizard; the job fails only at the instance launch (rec04), after the data copy and import",
+    "P2",
+    "feature",
+    "Open",
+    5,
+    0,
+    100,
+    "P3",
+    "Hill Pham"
+  ],
+  [
+    "NJM-232155",
+    "[RestoreToEC2] joex16 should name the AWS account and the region: \"no transporters in the region\" is misleading when the account item has none but another account item does",
+    "P2",
+    "feature",
+    "Open",
+    5,
+    0,
+    100,
+    "P2",
+    "Cuong Ngo"
+  ],
+  [
+    "NJM-232138",
+    "[RestoreToEC2] The vmimport role permission (iam:PassRole) is checked only at the image import, after the whole data copy",
+    "P2",
+    "feature",
+    "Open",
+    5,
+    1,
+    100,
+    "P3",
+    "Hill Pham"
   ],
   [
     "NJM-219617",
@@ -133,7 +277,7 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    3,
+    10,
     1,
     100,
     "P3",
@@ -144,9 +288,9 @@ const BUGS = [
     "[RestoreToEC2] Recovery job fails - AWS rejects the image import (Unknown OS / Missing OS files)",
     "P1",
     "feature",
-    "Open",
-    4,
-    1,
+    "Reopened",
+    11,
+    3,
     100,
     "P1",
     "Cuong Ngo"
@@ -157,23 +301,11 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    4,
+    11,
     1,
     100,
     "P3",
     "Cuong Ngo"
-  ],
-  [
-    "NJM-217897",
-    "[Site Recovery] Recover VMware VMs action - pre/post job script .ps1 / .psd1 / .psm1 is not run on a Windows Director (CreateProcess error=193); the plan run succeeds",
-    "P2",
-    "feature",
-    "Open",
-    9,
-    5,
-    100,
-    "P3",
-    "Khiem Cao"
   ],
   [
     "NJM-217731",
@@ -181,7 +313,7 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    9,
+    16,
     0,
     100,
     "P3",
@@ -193,7 +325,7 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    9,
+    16,
     0,
     100,
     "P3",
@@ -205,22 +337,10 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    10,
+    17,
     11,
     100,
     "P3",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-215584",
-    "[Site Recovery] Detach Repository - Action on a repository that a backup job is writing to - the action neither fails nor completes and hangs until stopped",
-    "P2",
-    "regression",
-    "Open",
-    11,
-    2,
-    100,
-    "P2",
     "Cuong Ngo"
   ],
   [
@@ -229,7 +349,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    12,
+    19,
     0,
     100,
     "P3",
@@ -241,7 +361,7 @@ const BUGS = [
     "P4",
     "regression",
     "Open",
-    12,
+    19,
     0,
     100,
     "P4",
@@ -253,7 +373,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    12,
+    19,
     0,
     100,
     "P3",
@@ -265,22 +385,10 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    13,
+    20,
     2,
     100,
     "P3",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-214844",
-    "[Site Recovery] [Run Script] Proxmox VE VM (Windows) - action with a non-existent .ps1 script path finishes as succeeded",
-    "P2",
-    "regression",
-    "Open",
-    13,
-    8,
-    100,
-    "P2",
     "Cuong Ngo"
   ],
   [
@@ -289,7 +397,7 @@ const BUGS = [
     "P1",
     "feature",
     "Reopened",
-    17,
+    24,
     7,
     100,
     "P2",
@@ -301,23 +409,11 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    23,
+    30,
     3,
     100,
     "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-211215",
-    "[RestoreToEC2] Recovery job to Amazon EC2 with \"Do not power on recovered instances\": the job completes and the recovered instance is running",
-    "P2",
-    "feature",
-    "Open",
-    24,
-    2,
-    100,
-    "P2",
-    "Cuong Ngo"
+    "Vu Thanh Hung"
   ],
   [
     "NJM-211198",
@@ -325,11 +421,11 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    24,
+    31,
     3,
     100,
     "P3",
-    "Cuong Ngo"
+    "Vu Thanh Hung"
   ],
   [
     "NJM-210776",
@@ -337,11 +433,11 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    24,
+    31,
     2,
     100,
     "P2",
-    "Cuong Ngo"
+    "Vu Thanh Hung"
   ],
   [
     "NJM-210147",
@@ -349,7 +445,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    26,
+    33,
     1,
     100,
     "P3",
@@ -361,7 +457,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    26,
+    33,
     1,
     100,
     "P3",
@@ -373,7 +469,7 @@ const BUGS = [
     "P3",
     "feature",
     "In Progress",
-    26,
+    33,
     3,
     100,
     "P3",
@@ -385,35 +481,11 @@ const BUGS = [
     "P2",
     "feature",
     "Open",
-    32,
+    39,
     9,
     100,
     "P3",
     "Cuong Ngo"
-  ],
-  [
-    "NJM-209084",
-    "[Site Recovery] Actions Step - Pre/Post job script popup: Timeout maximum in Hrs is the same as in Mins (60 instead of 24)",
-    "P2",
-    "feature",
-    "In Progress",
-    32,
-    5,
-    100,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-208852",
-    "[Site Recovery] Recover VMware VMs action - Custom Recovered VM Names popup lists no VMs (\"There are no items.\")",
-    "P2",
-    "feature",
-    "In Progress",
-    33,
-    5,
-    100,
-    "P3",
-    "Vu Luu (DEV)"
   ],
   [
     "NJM-208703",
@@ -421,7 +493,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    34,
+    41,
     3,
     100,
     "P3",
@@ -433,7 +505,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    37,
+    44,
     0,
     100,
     "P3",
@@ -445,7 +517,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    38,
+    45,
     3,
     100,
     "P3",
@@ -457,45 +529,9 @@ const BUGS = [
     "P2",
     "feature",
     "In Progress",
-    39,
+    46,
     2,
     60,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-207494",
-    "[Site Recovery] [UI] Recover VMware VMs - Step 2 Destination: Advanced setup tooltips use replication wording (replicas, replicated)",
-    "P3",
-    "feature",
-    "In Progress",
-    40,
-    1,
-    28,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-207455",
-    "[Site Recovery] [Spec] Recover VMware VMs - selecting a VM opens the recovery point picker; confirm whether a plan should default to \"Always use the latest recovery point\"",
-    "P3",
-    "feature",
-    "In Progress",
-    40,
-    3,
-    50,
-    "P3",
-    "Vu Luu (DEV)"
-  ],
-  [
-    "NJM-195744",
-    "[Site Recovery] [Spec] Plan wizard - Networks: tooltip names a \"Restore VM\" action and is hard to read (punctuation / line breaks)",
-    "P3",
-    "feature",
-    "In Progress",
-    53,
-    5,
-    78,
     "P3",
     "Vu Luu (DEV)"
   ],
@@ -505,7 +541,7 @@ const BUGS = [
     "P3",
     "feature",
     "Reopened",
-    53,
+    60,
     1,
     50,
     "P3",
@@ -517,7 +553,7 @@ const BUGS = [
     "P3",
     "feature",
     "Reopened",
-    53,
+    60,
     1,
     50,
     "P3",
@@ -529,7 +565,7 @@ const BUGS = [
     "P3",
     "feature",
     "Open",
-    58,
+    65,
     1,
     21,
     "P3",
@@ -541,46 +577,10 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    73,
+    80,
     0,
     35,
     "P3",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-189791",
-    "[Site Recovery] Actions list - Blank/unlabeled action rows, selecting one shows \"undefined\"",
-    "P3",
-    "regression",
-    "Reopened",
-    97,
-    1,
-    100,
-    "P3",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-181219",
-    "[Site Recovery] Reporting - Bypassed actions not displayed as \"Skipped\" in SR Plan Report",
-    "P3",
-    "regression",
-    "Reopened",
-    163,
-    2,
-    89,
-    "P3",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-181123",
-    "[Site Recovery] Reporting - Actions section displayed in reversed order instead of plan order",
-    "P3",
-    "regression",
-    "Reopened",
-    164,
-    2,
-    73,
-    "P4",
     "Cuong Ngo"
   ],
   [
@@ -589,7 +589,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    166,
+    173,
     2,
     71,
     "P3",
@@ -601,42 +601,6 @@ const BUGS = [
     "P4",
     "regression",
     "Open",
-    166,
-    1,
-    60,
-    "P4",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-179677",
-    "[Site Recovery]  Re-IP step - Re-IP rules are not auto-populated from the corresponding replication job",
-    "P3",
-    "regression",
-    "Reopened",
-    166,
-    3,
-    30,
-    "P3",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-178880",
-    "[Site Recovery] RTO - Test Run reports success when job duration exceeds configured RTO",
-    "P3",
-    "regression",
-    "Reopened",
-    170,
-    3,
-    95,
-    "P3",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-178038",
-    "[Site Recovery] Policy Container - Incorrect message when no items match the Rule criteria",
-    "P3",
-    "regression",
-    "Reopened",
     173,
     1,
     60,
@@ -649,23 +613,11 @@ const BUGS = [
     "P2",
     "feature",
     "Reopened",
-    249,
+    256,
     5,
     144,
     "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-164504",
-    "[RestoreToEC2] Recovery to EC2 run failed with error related to TPM version v2.0",
-    "P2",
-    "feature",
-    "Open",
-    270,
-    2,
-    112,
-    "P1",
-    "Phu Nguyen"
+    "Vu Thanh Hung"
   ],
   [
     "NJM-121855",
@@ -673,7 +625,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    760,
+    767,
     3,
     93,
     "P3",
@@ -685,21 +637,9 @@ const BUGS = [
     "P2",
     "feature",
     "Reopened",
-    837,
+    844,
     5,
     117,
-    "P2",
-    "Cuong Ngo"
-  ],
-  [
-    "NJM-113911",
-    "[RestoreToEC2] Recovery job is still running for disabled EC2 account.",
-    "P2",
-    "feature",
-    "Reopened",
-    846,
-    2,
-    109,
     "P2",
     "Cuong Ngo"
   ],
@@ -709,23 +649,23 @@ const BUGS = [
     "P1",
     "feature",
     "Reopened",
-    853,
+    860,
     5,
     154,
     "P2",
     "Joyce Nguyen"
   ],
   [
-    "NJM-101599",
-    "[RestoreToEC2] \"VMware: Failed to create a temporary import AMI from recover volume\" is displayed when run a VMware to EC2 recovery job",
+    "NJM-109962",
+    "[RestoreToEC2] Recovery job fails for VM with two network addapters.",
     "P2",
     "feature",
     "Reopened",
-    1014,
-    6,
-    105,
+    909,
+    0,
+    127,
     "P2",
-    "Vu Thanh Hung"
+    "Phu Nguyen"
   ],
   [
     "NJM-99834",
@@ -733,7 +673,7 @@ const BUGS = [
     "P1",
     "feature",
     "Reopened",
-    1041,
+    1048,
     1,
     100,
     "P1",
@@ -745,7 +685,7 @@ const BUGS = [
     "P2",
     "feature",
     "Reopened",
-    1052,
+    1059,
     3,
     102,
     "P2",
@@ -839,11 +779,11 @@ function renderBug(product){
   </div>
 
     <div class="kpis">
-    ${kpi("Open bugs","54","","▼ 24 vs last week","down",true)}
+    ${kpi("Open bugs","49","","▼ 5 vs last week","down",true)}
     ${kpi("Open P1","4","","","flat",true)}
-    ${kpi("Open P2","18","","▼ 16 vs last week","down",true)}
-    ${kpi("New","5","","▼ 8 vs last week","down")}
-    ${kpi("Resolved","28","","▼ 8 vs last week","up")}
+    ${kpi("Open P2","20","","▲ 2 vs last week","up",true)}
+    ${kpi("New","16","","▲ 11 vs last week","up")}
+    ${kpi("Resolved","22","","▼ 6 vs last week","up")}
   </div>
 
   <h2 class="sec">Bugs by stage over time — last 4 weeks</h2>
@@ -891,7 +831,7 @@ function renderBug(product){
 
 function render(){
   $("#ttl").textContent=`Bug Report — ${PRODUCT}`;
-  $("#meta").textContent=`Reporting week W48 (23 Nov–29 Nov 2026) · assignee: all · live data`;
+  $("#meta").textContent=`Reporting week W49 (30 Nov–6 Dec 2026) · assignee: all · live data`;
   $("#content").innerHTML=renderBug(PRODUCT);
   document.querySelectorAll("#bugTabs button").forEach(b=>b.onclick=()=>{bugFilter=b.dataset.f; currentPage=1; render();});
   document.querySelectorAll("#bugTable th").forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(!k) return; if(sortKey===k){sortDir*=-1;}else{sortKey=k;sortDir=(k==='weight'||k==='age'||k==='linked')?-1:1;} currentPage=1; render();});
